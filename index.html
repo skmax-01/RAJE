@@ -121,9 +121,28 @@
                 <a href="plan.html" class="hover:text-primary transition-colors">Plan Trek</a>
                 <a href="#history" class="hover:text-primary transition-colors">History</a>
             </div>
-            <button class="bg-white/10 hover:bg-white/20 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all backdrop-blur-md border border-white/10 hover:border-white/30">
-                Get the App
+            <div class="hidden md:block">
+                <button class="bg-white/10 hover:bg-white/20 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all backdrop-blur-md border border-white/10 hover:border-white/30">
+                    Get the App
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-white p-2 focus:outline-none" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i data-lucide="menu" class="w-6 h-6"></i>
             </button>
+        </div>
+        
+        <!-- Mobile Menu Container -->
+        <div class="md:hidden hidden bg-black/95 backdrop-blur-xl border-t border-white/10 absolute top-20 left-0 w-full shadow-2xl" id="mobile-menu">
+            <div class="flex flex-col px-6 py-8 space-y-6 text-center">
+                <a href="#discover" class="text-lg font-medium text-white hover:text-primary transition-colors" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Discover</a>
+                <a href="plan.html" class="text-lg font-medium text-white hover:text-primary transition-colors" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Plan Trek</a>
+                <a href="#history" class="text-lg font-medium text-white hover:text-primary transition-colors" onclick="document.getElementById('mobile-menu').classList.add('hidden')">History</a>
+                <button class="bg-primary hover:bg-primaryHover text-white px-5 py-4 rounded-full text-base font-medium transition-all w-full mt-4" onclick="document.getElementById('mobile-menu').classList.add('hidden')">
+                    Get the App
+                </button>
+            </div>
         </div>
     </nav>
 
