@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAJE | Explore the Legacy of the Sahyadris</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP & Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.32/dist/lenis.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0a0a0a',
+                        surface: '#171717',
+                        surfaceLighter: '#262626',
+                        foreground: '#fafafa',
+                        muted: '#a3a3a3',
+                        primary: '#ea580c', // Saffron orange
+                        primaryHover: '#c2410c',
+                        stone: '#292524',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'fog-gradient': 'linear-gradient(to top, #0a0a0a 0%, rgba(10, 10, 10, 0) 100%)',
+                        'sunset-gradient': 'linear-gradient(to bottom, #0a0a0a, #ea580c, #0a0a0a)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles & Utilities */
+        body {
+            background-color: #0a0a0a;
+            color: #fafafa;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(23, 23, 23, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-panel-light {
+            background: rgba(250, 250, 250, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(234, 88, 12, 0.5);
+        }
+
+        /* Lenis smooth scroll */
+        html.lenis {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto;
+        }
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        /* Particles animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-20px) translateX(10px); }
+        }
+        .particle {
+            animation: float 8s infinite ease-in-out;
+        }
+        
+        .grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-primary selection:text-white">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-panel border-b-0 border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="text-2xl font-serif tracking-wider font-bold text-white">RAJE.</div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-muted">
+                <a href="#discover" class="hover:text-primary transition-colors">Discover</a>
+                <a href="plan.html" class="hover:text-primary transition-colors">Plan Trek</a>
+                <a href="#history" class="hover:text-primary transition-colors">History</a>
+            </div>
+            <button class="bg-white/10 hover:bg-white/20 text-white px-5 py-2.5 rounded-full text-sm font-medium transition-all backdrop-blur-md border border-white/10 hover:border-white/30">
+                Get the App
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden" id="hero">
+        <!-- Background Image (will be replaced by generated image) -->
+        <div class="absolute inset-0 z-0 bg-surfaceLighter hero-bg" style="background-image: url('hero_background.png'); background-size: cover; background-position: center;"></div>
+        
+        <!-- Grid & Overlays -->
+        <div class="absolute inset-0 z-10 grid-bg opacity-40"></div>
+        <div class="absolute inset-0 z-20 bg-black/40"></div>
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-fog-gradient z-20"></div>
+        
+        <!-- Content -->
+        <div class="relative z-30 text-center max-w-4xl px-6 mt-16">
+            <div class="inline-flex items-center space-x-2 glass-panel-light px-4 py-1.5 rounded-full text-xs font-medium tracking-widest uppercase text-primary mb-6 gs-reveal">
+                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                <span>The Maratha Legacy</span>
+            </div>
+            <h1 class="text-6xl md:text-8xl font-serif leading-tight mb-6 gs-reveal text-glow">Explore the Legacy<br>of the Sahyadris</h1>
+            <p class="text-lg md:text-xl text-muted font-light max-w-2xl mx-auto mb-10 gs-reveal">Discover hidden forts, navigate ancient trekking routes, and experience the history of Chhatrapati Shivaji Maharaj like never before.</p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 gs-reveal">
+                <button class="w-full sm:w-auto bg-primary hover:bg-primaryHover text-white px-8 py-4 rounded-full font-medium transition-all flex items-center justify-center space-x-2">
+                    <span>Explore Forts</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <a href="plan.html" class="w-full sm:w-auto glass-panel hover:bg-white/10 text-white px-8 py-4 rounded-full font-medium transition-all flex items-center justify-center space-x-2">
+                    <span>Plan Your Trek</span>
+                    <i data-lucide="map" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center opacity-70 animate-bounce">
+            <span class="text-[10px] tracking-widest uppercase text-muted mb-2">Scroll</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-primary to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="bg-background relative z-20">
+        
+        <!-- 2. ABOUT SECTION -->
+        <section class="py-32 px-6" id="discover">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="relative gs-reveal">
+                        <div class="absolute -inset-4 bg-primary/20 blur-3xl rounded-full opacity-30"></div>
+                        <img src="about_image.png" alt="Trekker looking at fort" class="relative rounded-2xl shadow-2xl object-cover w-full aspect-[4/5] border border-white/10">
+                        <div class="absolute bottom-6 left-6 right-6 glass-panel p-6 rounded-xl flex items-center justify-between">
+                            <div>
+                                <div class="text-sm text-muted mb-1">Elevation</div>
+                                <div class="text-xl font-medium text-white">4,600 ft</div>
+                            </div>
+                            <div class="w-px h-8 bg-white/20"></div>
+                            <div>
+                                <div class="text-sm text-muted mb-1">Difficulty</div>
+                                <div class="text-xl font-medium text-primary">Moderate</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gs-reveal">
+                        <h2 class="text-4xl md:text-5xl font-serif mb-6 text-white">More than just a map.<br><span class="text-primary">A digital gateway to legacy.</span></h2>
+                        <p class="text-lg text-muted mb-6 leading-relaxed">RAJE is designed for trekkers, youth, and history lovers who want to experience the Sahyadris beyond the surface. We combine offline navigation, fort suggestions, and immersive historical storytelling to bring the Maratha Empire back to life.</p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-center space-x-3 text-white/80">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-primary"></i>
+                                <span>Curated fort suggestions based on your experience</span>
+                            </li>
+                            <li class="flex items-center space-x-3 text-white/80">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-primary"></i>
+                                <span>Offline navigation for remote trails</span>
+                            </li>
+                            <li class="flex items-center space-x-3 text-white/80">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-primary"></i>
+                                <span>Earn badges and track achievements</span>
+                            </li>
+                        </ul>
+                        <button class="bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-3.5 rounded-full font-medium transition-all inline-flex items-center space-x-2">
+                            <span>Read the Full Story</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FEATURE SECTION -->
+        <section class="py-32 px-6 bg-surface border-y border-white/5 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-primary/5 blur-[100px] pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="text-center mb-20 gs-reveal">
+                    <h2 class="text-4xl md:text-6xl font-serif mb-4 text-white">Equipped for the unknown</h2>
+                    <p class="text-muted max-w-2xl mx-auto text-lg">Everything you need to conquer the peaks and understand the past.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Feature 1 -->
+                    <div class="glass-panel p-8 rounded-2xl hover:border-primary/50 transition-all duration-300 group gs-reveal">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                            <i data-lucide="mountain" class="w-6 h-6 text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-medium text-white mb-3">Discover Forts</h3>
+                        <p class="text-muted text-sm leading-relaxed mb-4">Find hidden forts, get nearby recommendations, and filter by difficulty to match your skill level.</p>
+                    </div>
+                    
+                    <!-- Feature 2 -->
+                    <div class="glass-panel p-8 rounded-2xl hover:border-primary/50 transition-all duration-300 group gs-reveal">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                            <i data-lucide="map" class="w-6 h-6 text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-medium text-white mb-3">Navigate Trails</h3>
+                        <p class="text-muted text-sm leading-relaxed mb-4">Download offline maps, view accurate trek durations, and get turn-by-turn route guidance.</p>
+                    </div>
+                    
+                    <!-- Feature 3 -->
+                    <div class="glass-panel p-8 rounded-2xl hover:border-primary/50 transition-all duration-300 group gs-reveal">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                            <i data-lucide="book-open" class="w-6 h-6 text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-medium text-white mb-3">Learn History</h3>
+                        <p class="text-muted text-sm leading-relaxed mb-4">Unlock short stories, understand key historical events, and identify important fort structures on site.</p>
+                    </div>
+                    
+                    <!-- Feature 4 -->
+                    <div class="glass-panel p-8 rounded-2xl hover:border-primary/50 transition-all duration-300 group gs-reveal">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                            <i data-lucide="award" class="w-6 h-6 text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-medium text-white mb-3">Earn Badges</h3>
+                        <p class="text-muted text-sm leading-relaxed mb-4">Collect fort explorer achievements, hit trek milestones, and track your overall progression.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SMART TREK PLANNER SECTION -->
+        <section class="py-32 px-6" id="plan">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    <div class="gs-reveal">
+                        <h2 class="text-4xl md:text-5xl font-serif mb-6 text-white">Smart Trek Planning.<br>Supportive, not intrusive.</h2>
+                        <p class="text-lg text-muted mb-8 leading-relaxed">Tell RAJE your destination, group size, and experience level. Get a tailored trek timing schedule, essential checklist, and nearby stay recommendations.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="mt-1 w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                                    <span class="text-xs text-muted">01</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-medium mb-1">Input details</h4>
+                                    <p class="text-sm text-muted">Select destination, group size, and experience.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="mt-1 w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                                    <span class="text-xs text-muted">02</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-medium mb-1">Get precise timings</h4>
+                                    <p class="text-sm text-muted">Calculated durations based on group pace.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div class="mt-1 w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                                    <span class="text-xs text-muted">03</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-medium mb-1">Review checklist</h4>
+                                    <p class="text-sm text-muted">Smart recommendations for what to carry.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative h-[600px] rounded-3xl bg-surfaceLighter border border-white/5 overflow-hidden flex items-center justify-center gs-reveal">
+                        <div class="absolute inset-0 grid-bg opacity-30"></div>
+                        <!-- Mock UI Dashboard Elements -->
+                        <div class="relative z-10 w-full max-w-sm flex flex-col space-y-4">
+                            <!-- Input Panel -->
+                            <div class="glass-panel-light p-5 rounded-xl border border-white/10 transform -rotate-2 hover:rotate-0 transition-transform duration-500 shadow-2xl relative z-20">
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-xs font-medium text-muted uppercase tracking-wider">Trek Inputs</span>
+                                    <i data-lucide="settings-2" class="w-4 h-4 text-muted"></i>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="bg-black/50 p-3 rounded-lg border border-white/5 flex justify-between items-center">
+                                        <span class="text-sm text-white">Rajgad Fort</span>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-muted"></i>
+                                    </div>
+                                    <div class="flex space-x-3">
+                                        <div class="bg-black/50 p-3 rounded-lg border border-white/5 flex-1 flex justify-between items-center">
+                                            <span class="text-sm text-white">4 People</span>
+                                        </div>
+                                        <div class="bg-black/50 p-3 rounded-lg border border-white/5 flex-1 flex justify-between items-center">
+                                            <span class="text-sm text-white">Moderate</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Output Panel -->
+                            <div class="glass-panel p-5 rounded-xl border border-primary/30 transform rotate-2 hover:rotate-0 transition-transform duration-500 shadow-2xl relative z-30 translate-x-6">
+                                <div class="flex items-center space-x-2 mb-4">
+                                    <div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+                                    <span class="text-xs font-medium text-primary uppercase tracking-wider">Plan Generated</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                                        <span class="text-sm text-muted">Est. Ascent Time</span>
+                                        <span class="text-sm text-white font-medium">2h 45m</span>
+                                    </div>
+                                    <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                                        <span class="text-sm text-muted">Water Required</span>
+                                        <span class="text-sm text-white font-medium">12 Liters (Group)</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3 pt-1">
+                                        <i data-lucide="sun" class="w-4 h-4 text-yellow-500"></i>
+                                        <span class="text-xs text-white">Clear skies, 28°C expected.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Path visual -->
+                            <svg class="absolute inset-0 w-full h-full pointer-events-none -z-10 text-primary opacity-20" style="filter: drop-shadow(0 0 10px #ea580c);">
+                                <path d="M 50,300 C 100,200 200,350 300,100" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 5"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HISTORY EXPERIENCE SECTION -->
+        <section class="py-40 px-6 relative overflow-hidden" id="history">
+            <!-- Parallax Background -->
+            <div class="absolute inset-0 z-0 history-bg opacity-30" style="background-image: url('history_image.png'); background-size: cover; background-position: center;"></div>
+            <div class="absolute inset-0 z-10 bg-gradient-to-b from-background via-background/80 to-background"></div>
+            
+            <div class="max-w-5xl mx-auto relative z-20 text-center">
+                <div class="inline-flex items-center space-x-2 glass-panel px-4 py-1.5 rounded-full text-xs font-medium tracking-widest uppercase text-white mb-8 gs-reveal border-white/20">
+                    <span class="w-2 h-2 rounded-full bg-primary"></span>
+                    <span>Immersive Storytelling</span>
+                </div>
+                <h2 class="text-5xl md:text-7xl font-serif mb-8 text-white gs-reveal text-glow">Touch the walls that built an empire.</h2>
+                <p class="text-xl text-muted/90 font-light mb-16 max-w-3xl mx-auto gs-reveal leading-relaxed">Through cinematic audio guides, battle route visualisations, and deep historical context, the stones of the Sahyadris begin to speak.</p>
+                
+                <!-- Timeline/Feature interaction area -->
+                <div class="glass-panel-light p-1 rounded-2xl border border-white/10 max-w-3xl mx-auto relative gs-reveal">
+                    <!-- Audio player mockup -->
+                    <div class="flex items-center space-x-6 p-4 md:p-6">
+                        <button class="w-16 h-16 rounded-full bg-primary hover:bg-primaryHover text-white flex items-center justify-center shrink-0 transition-all shadow-[0_0_30px_rgba(234,88,12,0.4)]">
+                            <i data-lucide="play" class="w-6 h-6 ml-1"></i>
+                        </button>
+                        <div class="flex-1 text-left">
+                            <h4 class="text-white font-medium text-lg mb-1">The Battle of Pratapgad</h4>
+                            <div class="flex items-center space-x-3 text-sm text-muted">
+                                <span>Narrated by Historian</span>
+                                <span class="w-1 h-1 rounded-full bg-white/30"></span>
+                                <span>12:45</span>
+                            </div>
+                            <!-- Waveform mockup -->
+                            <div class="flex items-end space-x-1 h-6 mt-3 opacity-50">
+                                <div class="w-1 bg-primary h-2 rounded-t-sm"></div>
+                                <div class="w-1 bg-primary h-4 rounded-t-sm"></div>
+                                <div class="w-1 bg-primary h-6 rounded-t-sm"></div>
+                                <div class="w-1 bg-primary h-3 rounded-t-sm"></div>
+                                <div class="w-1 bg-primary h-5 rounded-t-sm"></div>
+                                <div class="w-1 bg-white h-2 rounded-t-sm"></div>
+                                <div class="w-1 bg-white h-1 rounded-t-sm"></div>
+                                <div class="w-1 bg-white h-3 rounded-t-sm"></div>
+                                <div class="w-1 bg-white h-2 rounded-t-sm"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. USER JOURNEY SECTION -->
+        <section class="py-24 px-6 border-t border-white/5 bg-surface relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center gs-reveal">
+                    <div class="text-center md:text-left mb-10 md:mb-0">
+                        <h3 class="text-2xl font-serif text-white mb-2">The Digital Journey</h3>
+                        <p class="text-muted text-sm">From discovery to legacy.</p>
+                    </div>
+                    
+                    <div class="flex items-center space-x-2 md:space-x-6 overflow-x-auto pb-4 md:pb-0 w-full md:w-auto">
+                        <div class="flex flex-col items-center min-w-[80px]">
+                            <div class="w-12 h-12 rounded-full border-2 border-primary/40 flex items-center justify-center text-primary mb-3 bg-primary/10"><i data-lucide="search" class="w-5 h-5"></i></div>
+                            <span class="text-xs text-muted uppercase tracking-widest">Discover</span>
+                        </div>
+                        <div class="w-8 md:w-16 h-px bg-white/20"></div>
+                        <div class="flex flex-col items-center min-w-[80px]">
+                            <div class="w-12 h-12 rounded-full border-2 border-primary/40 flex items-center justify-center text-primary mb-3 bg-primary/10"><i data-lucide="calendar" class="w-5 h-5"></i></div>
+                            <span class="text-xs text-muted uppercase tracking-widest">Plan</span>
+                        </div>
+                        <div class="w-8 md:w-16 h-px bg-white/20"></div>
+                        <div class="flex flex-col items-center min-w-[80px]">
+                            <div class="w-12 h-12 rounded-full border-2 border-primary/40 flex items-center justify-center text-primary mb-3 bg-primary/10"><i data-lucide="navigation" class="w-5 h-5"></i></div>
+                            <span class="text-xs text-muted uppercase tracking-widest">Navigate</span>
+                        </div>
+                        <div class="w-8 md:w-16 h-px bg-white/20"></div>
+                        <div class="flex flex-col items-center min-w-[80px]">
+                            <div class="w-12 h-12 rounded-full border-2 border-primary/40 flex items-center justify-center text-primary mb-3 bg-primary/10"><i data-lucide="eye" class="w-5 h-5"></i></div>
+                            <span class="text-xs text-muted uppercase tracking-widest">Experience</span>
+                        </div>
+                        <div class="w-8 md:w-16 h-px bg-white/20"></div>
+                        <div class="flex flex-col items-center min-w-[80px]">
+                            <div class="w-12 h-12 rounded-full border-2 border-primary border-t-transparent animate-spin-slow flex items-center justify-center text-white mb-3 bg-primary shadow-[0_0_15px_rgba(234,88,12,0.5)]"><i data-lucide="award" class="w-5 h-5"></i></div>
+                            <span class="text-xs text-primary font-medium uppercase tracking-widest">Achieve</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. BADGES / ACHIEVEMENTS SECTION -->
+        <section class="py-32 px-6 bg-background relative" id="badges">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-serif mb-6 text-white gs-reveal">Mark Your Conquests</h2>
+                <p class="text-lg text-muted mb-16 max-w-2xl mx-auto gs-reveal">Earn exclusive digital badges for reaching new heights and exploring historically significant routes.</p>
+                
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Badge 1 -->
+                    <div class="flex flex-col items-center group gs-reveal">
+                        <div class="w-32 h-32 rounded-full bg-surfaceLighter border border-white/10 flex items-center justify-center mb-6 relative group-hover:border-primary/50 transition-all duration-500 overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+                            <i data-lucide="shield" class="w-12 h-12 text-stone-400 group-hover:text-white transition-colors relative z-10"></i>
+                        </div>
+                        <h4 class="text-white font-medium mb-1">First Fort</h4>
+                        <p class="text-xs text-muted">Complete 1 trek</p>
+                    </div>
+                    
+                    <!-- Badge 2 -->
+                    <div class="flex flex-col items-center group gs-reveal">
+                        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-[#8C7A6B] to-[#4A3F35] border border-[#8C7A6B]/50 shadow-[0_0_20px_rgba(140,122,107,0.3)] flex items-center justify-center mb-6 relative group-hover:scale-105 transition-all duration-500">
+                            <i data-lucide="mountain-snow" class="w-12 h-12 text-white/90 relative z-10"></i>
+                        </div>
+                        <h4 class="text-white font-medium mb-1">Sahyadri Explorer</h4>
+                        <p class="text-xs text-muted">Complete 5 treks</p>
+                    </div>
+                    
+                    <!-- Badge 3 -->
+                    <div class="flex flex-col items-center group gs-reveal">
+                        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-[#2D4B5C] to-[#162936] border border-[#2D4B5C]/50 flex items-center justify-center mb-6 relative group-hover:scale-105 transition-all duration-500">
+                            <i data-lucide="cloud-rain-wind" class="w-12 h-12 text-white/90 relative z-10"></i>
+                        </div>
+                        <h4 class="text-white font-medium mb-1">Monsoon Trekker</h4>
+                        <p class="text-xs text-muted">3 rainy season treks</p>
+                    </div>
+                    
+                    <!-- Badge 4 -->
+                    <div class="flex flex-col items-center group gs-reveal">
+                        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-primary to-primaryHover border border-primary shadow-[0_0_30px_rgba(234,88,12,0.5)] flex items-center justify-center mb-6 relative group-hover:scale-110 transition-all duration-500">
+                            <i data-lucide="flag" class="w-12 h-12 text-white relative z-10"></i>
+                        </div>
+                        <h4 class="text-white font-medium mb-1 text-glow">Fort Conqueror</h4>
+                        <p class="text-xs text-primary/80">Complete 20+ treks</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. APP SHOWCASE SECTION -->
+        <section class="py-32 px-6 relative overflow-hidden bg-surface">
+            <div class="absolute inset-0 grid-bg opacity-20"></div>
+            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-20 relative z-10">
+                <div class="lg:w-1/2 gs-reveal">
+                    <div class="inline-flex items-center space-x-2 glass-panel-light px-4 py-1.5 rounded-full text-xs font-medium tracking-widest uppercase text-white mb-6 border-white/10">
+                        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                        <span>The Application</span>
+                    </div>
+                    <h2 class="text-4xl md:text-6xl font-serif mb-6 text-white">Your personal guide to the Sahyadris.</h2>
+                    <p class="text-lg text-muted mb-10 leading-relaxed">Everything you need, right in your pocket. From offline maps that work when you have no signal, to rich audio stories that play automatically as you reach key historical spots.</p>
+                    
+                    <button class="bg-white hover:bg-white/90 text-black px-8 py-4 rounded-full font-medium transition-all inline-flex items-center space-x-2">
+                        <i data-lucide="apple" class="w-5 h-5"></i>
+                        <span>Download for iOS</span>
+                    </button>
+                    <button class="mt-4 sm:mt-0 sm:ml-4 glass-panel hover:bg-white/10 text-white px-8 py-4 rounded-full font-medium transition-all inline-flex items-center space-x-2">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i>
+                        <span>Get on Android</span>
+                    </button>
+                </div>
+                
+                <div class="lg:w-1/2 relative h-[600px] w-full flex items-center justify-center gs-reveal perspective-1000">
+                    <!-- App Mockup Image Container -->
+                    <div class="relative w-full max-w-md transform rotate-y-[-10deg] rotate-x-[5deg] hover:rotate-y-0 hover:rotate-x-0 transition-transform duration-700">
+                        <img src="app_mockup.png" alt="RAJE App Interface" class="w-full h-auto drop-shadow-2xl rounded-[2.5rem] border-[8px] border-surfaceLighter">
+                        
+                        <!-- Floating UI Elements -->
+                        <div class="absolute -right-12 top-1/4 glass-panel p-4 rounded-2xl animate-float">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-primary"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-muted">Next Checkpoint</div>
+                                    <div class="text-sm text-white font-medium">Maha Darwaja (200m)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. FINAL CTA SECTION -->
+        <section class="py-40 px-6 relative overflow-hidden flex items-center justify-center text-center">
+            <!-- Background -->
+            <div class="absolute inset-0 z-0 bg-sunset-gradient opacity-80"></div>
+            <div class="absolute inset-0 z-0 bg-[url('hero_background.png')] bg-cover bg-center mix-blend-overlay opacity-30"></div>
+            <div class="absolute inset-0 z-10 bg-black/40 backdrop-blur-[2px]"></div>
+            
+            <div class="relative z-20 max-w-4xl mx-auto gs-reveal">
+                <h2 class="text-5xl md:text-7xl font-serif mb-6 text-white text-glow">History Was Never Meant<br>To Stay In Books.</h2>
+                <p class="text-xl text-white/80 font-light mb-12 max-w-2xl mx-auto">Step into the forts. Walk the trails. Experience the legacy.</p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                    <button class="w-full sm:w-auto bg-primary hover:bg-primaryHover text-white px-10 py-5 rounded-full font-medium transition-all text-lg shadow-[0_0_40px_rgba(234,88,12,0.6)]">
+                        Start Exploring
+                    </button>
+                    <button class="w-full sm:w-auto glass-panel hover:bg-white/20 text-white px-10 py-5 rounded-full font-medium transition-all text-lg border-white/30">
+                        View Case Study
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. FOOTER -->
+        <footer class="bg-surface py-16 px-6 border-t border-white/10 relative z-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                    <div class="col-span-1 md:col-span-2">
+                        <div class="text-3xl font-serif tracking-wider font-bold text-white mb-6">RAJE.</div>
+                        <p class="text-muted max-w-sm mb-6">A digital gateway into the legacy of the Sahyadris. Explore forts, navigate treks, and experience the history of the Maratha Empire.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-muted hover:text-white hover:bg-white/10 transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-muted hover:text-white hover:bg-white/10 transition-all"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-muted hover:text-white hover:bg-white/10 transition-all"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-white font-medium mb-6">Platform</h4>
+                        <ul class="space-y-4 text-muted text-sm">
+                            <li><a href="#" class="hover:text-primary transition-colors">Discover Forts</a></li>
+                            <li><a href="#" class="hover:text-primary transition-colors">Trek Planner</a></li>
+                            <li><a href="#" class="hover:text-primary transition-colors">History Library</a></li>
+                            <li><a href="#" class="hover:text-primary transition-colors">Leaderboard</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-white font-medium mb-6">Project</h4>
+                        <ul class="space-y-4 text-muted text-sm">
+                            <li><a href="#" class="hover:text-white transition-colors">UX Case Study</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">About the Designer</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Process Deck</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-xs text-muted">
+                    <p>&copy; 2026 RAJE Concept Project. All rights reserved.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#" class="hover:text-white">Privacy Policy</a>
+                        <a href="#" class="hover:text-white">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Initialization Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Initialize Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Initialize GSAP ScrollTrigger with Lenis
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Initial Hero Reveal Animations
+        gsap.from(".gs-reveal", {
+            y: 40,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out",
+            delay: 0.2
+        });
+
+        // Hero Parallax
+        gsap.to(".hero-bg", {
+            yPercent: 30,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+        
+        // Navbar blur on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) {
+                nav.classList.add('bg-black/60', 'backdrop-blur-xl');
+            } else {
+                nav.classList.remove('bg-black/60', 'backdrop-blur-xl');
+            }
+        });
+    </script>
+</body>
+</html>
