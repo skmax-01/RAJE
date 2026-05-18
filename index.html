@@ -157,16 +157,16 @@
         <div class="absolute bottom-0 left-0 w-full h-1/2 bg-fog-gradient z-20"></div>
         
         <!-- Content -->
-        <div class="relative z-30 text-center max-w-4xl px-6 mt-16">
+        <div class="relative z-30 text-center w-full px-4 md:px-8 mt-16">
             <div class="inline-flex items-center space-x-2 glass-panel-light px-4 py-1.5 rounded-full text-xs font-medium tracking-widest uppercase text-primary mb-6 gs-reveal">
                 <i data-lucide="compass" class="w-3.5 h-3.5"></i>
                 <span>The Maratha Legacy</span>
             </div>
-            <h1 class="text-6xl md:text-8xl font-serif leading-tight mb-6 gs-reveal text-glow">Explore the Legacy<br>of the Sahyadris</h1>
+            <h1 id="hero-title" class="text-[12vw] md:text-[9vw] font-sans font-bold uppercase leading-[0.9] tracking-tighter mb-6 text-glow" style="opacity:0">Explore the Legacy<br>of the Sahyadris</h1>
             <p class="text-lg md:text-xl text-muted font-light max-w-2xl mx-auto mb-10 gs-reveal">Discover hidden forts, navigate ancient trekking routes, and experience the history of Chhatrapati Shivaji Maharaj like never before.</p>
             
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 gs-reveal">
-                <button class="w-full sm:w-auto bg-primary hover:bg-primaryHover text-white px-8 py-4 rounded-full font-medium transition-all flex items-center justify-center space-x-2">
+                <button id="explore-forts-btn" class="w-full sm:w-auto bg-primary hover:bg-primaryHover text-white px-8 py-4 rounded-full font-medium transition-all flex items-center justify-center space-x-2">
                     <span>Explore Forts</span>
                     <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
@@ -177,10 +177,33 @@
             </div>
         </div>
         
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center opacity-70 animate-bounce">
+        <!-- Scroll Indicator — Saffron Flag -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center opacity-80 animate-bounce">
             <span class="text-[10px] tracking-widest uppercase text-muted mb-2">Scroll</span>
-            <div class="w-[1px] h-12 bg-gradient-to-b from-primary to-transparent"></div>
+            <svg width="28" height="52" viewBox="0 0 28 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Flag pole -->
+                <line x1="4" y1="0" x2="4" y2="52" stroke="url(#pole-grad)" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Triangular cloth -->
+                <polygon points="5,2 26,10 5,18" fill="url(#flag-grad)" opacity="0.9">
+                    <animate attributeName="points" values="5,2 26,10 5,18; 5,2 24,11 5,19; 5,2 26,10 5,18" dur="2.5s" repeatCount="indefinite"/>
+                </polygon>
+                <!-- Cloth glow -->
+                <polygon points="5,2 26,10 5,18" fill="#ea580c" opacity="0.15" filter="blur(3px)">
+                    <animate attributeName="points" values="5,2 26,10 5,18; 5,2 24,11 5,19; 5,2 26,10 5,18" dur="2.5s" repeatCount="indefinite"/>
+                </polygon>
+                <!-- Pole top knob -->
+                <circle cx="4" cy="1.5" r="1.5" fill="#ea580c"/>
+                <defs>
+                    <linearGradient id="pole-grad" x1="4" y1="0" x2="4" y2="52" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ea580c"/>
+                        <stop offset="100%" stop-color="transparent"/>
+                    </linearGradient>
+                    <linearGradient id="flag-grad" x1="5" y1="2" x2="26" y2="18" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ea580c"/>
+                        <stop offset="100%" stop-color="#f97316"/>
+                    </linearGradient>
+                </defs>
+            </svg>
         </div>
     </section>
 
@@ -662,6 +685,15 @@
             delay: 0.2
         });
 
+        // Hero title fade-in to 25% opacity
+        gsap.to("#hero-title", {
+            opacity: 0.25,
+            y: 0,
+            duration: 2,
+            ease: "power2.out",
+            delay: 0.3
+        });
+
         // Hero Parallax
         gsap.to(".hero-bg", {
             yPercent: 30,
@@ -681,6 +713,27 @@
                 nav.classList.add('bg-black/60', 'backdrop-blur-xl');
             } else {
                 nav.classList.remove('bg-black/60', 'backdrop-blur-xl');
+            }
+        });
+
+        // Explore Forts Location Prompt
+        document.getElementById('explore-forts-btn')?.addEventListener('click', () => {
+            const redirectUrl = 'http://localhost:5173/'; // Target for Vite React app
+            
+            // Ask for location, redirect on both success and error/denial to avoid getting stuck
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        console.log("Location obtained:", position);
+                        window.location.href = redirectUrl;
+                    },
+                    (error) => {
+                        console.log("Location denied or error:", error);
+                        window.location.href = redirectUrl;
+                    }
+                );
+            } else {
+                window.location.href = redirectUrl;
             }
         });
     </script>
